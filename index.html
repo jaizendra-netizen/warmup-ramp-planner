@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>warmup-ramp-planner | OneGTMLab</title>
+<meta name="description" content="Email warmup ramp planner and daily check: print a step-by-step volume ramp for a new mailbox and test each day&#x27;s bounces and complaints against your own limits. Python.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">warmup-ramp-planner</h1>
+<p dir="auto">Email warmup means gradually increasing how much a new mailbox or domain sends, so mailbox providers can build a sending<br>
+reputation before larger campaigns begin. This tool does two small jobs for that: it prints a <strong>ramp schedule</strong> (start low,<br>
+raise step by step, skip weekends) and it <strong>checks each day's log</strong> (sends, bounces, complaints) against limits you set, so you<br>
+only raise volume when yesterday looked healthy. Python 3.8+, standard library only.</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">python -m warmup_ramp plan --start 5 --step 5 --target 30 --start-date 2026-01-05
+python -m warmup_ramp check log.csv --max-bounce-rate 0.02 --max-complaint-rate 0.001</pre></div>
+<p dir="auto"><code class="notranslate">log.csv</code> needs the columns <code class="notranslate">date,sent,bounces,complaints</code> (a <code class="notranslate">replies</code> column is allowed). <code class="notranslate">check</code> exits with 1 when any day is<br>
+a <code class="notranslate">hold</code>. The numbers above are examples only: choose start, step, target and limits for your own provider and domain. The tool<br>
+does not ship a "safe" number.</p>
+<p dir="auto">Before day 1 the domain should already have SPF, DKIM and DMARC. Warmup prepares reputation; it cannot fix poor targeting, so a<br>
+warmed mailbox that sends to unverified lists still loses reputation.</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">python -m unittest discover -s tests</pre></div>
+<h2 dir="auto">Source of the rules</h2>
+<p dir="auto">Definition and guidance: <a href="https://www.onegtmlab.dev/glossary/email-warmup">Email Warmup in the OneGTMLab GTM glossary</a>.<br>
+MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/warmup-ramp-planner">github.com/jaizendra-netizen/warmup-ramp-planner</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>

@@ -1,0 +1,10 @@
+{
+  "name": "warmup-ramp-planner",
+  "description": "Email warmup ramp planner and daily check: print a step-by-step volume ramp for a new mailbox and test each day's bounces and complaints against your own limits. Python.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
