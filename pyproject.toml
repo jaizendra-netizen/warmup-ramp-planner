@@ -2,6 +2,8 @@
 name = "warmup-ramp-planner"
 version = "1.0.0"
 description = "Plan a gradual email warmup ramp for a new mailbox and check each day's results before raising volume."
+readme = "README.md"
+authors = [{ name = "Jainendra Ojha" }]
 requires-python = ">=3.8"
 license = {text = "MIT"}
 
@@ -10,3 +12,4 @@ warmup-ramp = "warmup_ramp.cli:main"
 
 [project.urls]
 Homepage = "https://www.onegtmlab.dev/glossary/email-warmup"
+Source = "https://github.com/jaizendra-netizen/warmup-ramp-planner"
